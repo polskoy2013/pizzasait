@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Форно — пиццерия | Пицца и не только!</title>
+<meta name="description" content="Пиццерия «Форно»: пицца на тонком тесте из дровяной печи. Меню, отзывы, доставка и самовывоз.">
+<meta name="theme-color" content="#15100e">
+<style>
+:root{
+  /* Тёмная тема — по умолчанию */
+  color-scheme:dark;
+  --beige:#15100e;
+  --beige-2:#1b1411;
+  --card:#221a16;
+  --surface:#2c221c;
+  --soft:#1c1512;
+  --soft-2:#35271f;
+  --seg-active:#3d2d24;
+  --seg-shadow:0 4px 12px -6px rgba(0,0,0,.45);
+  --dark:#2a201a;
+  --dark-2:#342720;
+  --red:#d92b2b;
+  --red-dark:#b31f1f;
+  --red-text:#ff8a7d;
+  --accent-text:#ff7f72;
+  --text:#f5ecdf;
+  --text-soft:#dccfc1;
+  --muted:#b3a293;
+  --muted-2:#a89583;
+  --green:#2f8f4e;
+  --line:rgba(255,255,255,.09);
+  --line-strong:rgba(255,255,255,.18);
+  --input-bg:#1a1411;
+  --input-line:rgba(255,255,255,.16);
+  --placeholder:#9a8a7d;
+  --invalid-bg:rgba(217,43,43,.16);
+  --pickup-bg:rgba(217,43,43,.16);
+  --pickup-text:#ffb3a8;
+  --header-bg:rgba(17,12,10,.92);
+  --header-line:rgba(255,255,255,.08);
+  --dots:rgba(255,255,255,.045);
+  --contacts-bg:linear-gradient(170deg,#1a1411,#2a1b13);
+  --footer-bg:#0e0a08;
+  --toast-bg:#2f221c;
+  --toast-text:#fff;
+  --pizza-img-bg:radial-gradient(circle at 50% 38%,#3d2c22,#2b1f19 70%,#221812);
+  --thumb-bg:radial-gradient(circle at 50% 40%,#3a2a20,#2a1d16);
+  --shadow:0 18px 40px -18px rgba(0,0,0,.7);
+  --shadow-hover:0 28px 50px -22px rgba(0,0,0,.85);
+  --radius:20px;
+}
+html[data-theme="light"]{
+  /* Светлая тема */
+  color-scheme:light;
+  --beige:#f4e9d6;
+  --beige-2:#eadbc0;
+  --card:#fffaf1;
+  --surface:#fff;
+  --soft:#f4e9d6;
+  --soft-2:#eadbc0;
+  --seg-active:#fff;
+  --seg-shadow:0 4px 12px -6px rgba(42,26,15,.4);
+  --dark:#1a1310;
+  --dark-2:#261a14;
+  --red:#d92b2b;
+  --red-dark:#b31f1f;
+  --red-text:#b31f1f;
+  --accent-text:#d92b2b;
+  --text:#2a1f1a;
+  --text-soft:#4a3b32;
+  --muted:#7b6a5d;
+  --muted-2:#a08a76;
+  --green:#2f8f4e;
+  --line:rgba(90,60,30,.1);
+  --line-strong:rgba(90,60,30,.2);
+  --input-bg:#fff;
+  --input-line:rgba(90,60,30,.2);
+  --placeholder:#a99a8c;
+  --invalid-bg:#fff4f2;
+  --pickup-bg:rgba(217,43,43,.08);
+  --pickup-text:#7c3a2d;
+  --header-bg:rgba(26,19,16,.94);
+  --header-line:rgba(255,255,255,.08);
+  --dots:rgba(122,90,50,.14);
+  --contacts-bg:linear-gradient(170deg,#1a1310,#26190f);
+  --footer-bg:#120d0b;
+  --toast-bg:#1a1310;
+  --toast-text:#fff;
+  --pizza-img-bg:radial-gradient(circle at 50% 38%,#fbe7c2,#ecd0a0 70%,#e2c08a);
+  --thumb-bg:radial-gradient(circle at 50% 40%,#fbe7c2,#e9cc9c);
+  --shadow:0 18px 40px -18px rgba(42,26,15,.35);
+  --shadow-hover:0 28px 50px -22px rgba(42,26,15,.5);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  background:var(--beige);color:var(--text);line-height:1.55;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+body.no-scroll{overflow:hidden}
+svg{display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+ul{list-style:none}
+h1,h2,h3,.display{font-family:Georgia,"Times New Roman",serif;line-height:1.12;letter-spacing:-.01em;font-weight:700}
+.container{width:min(1160px,92%);margin-inline:auto}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:14px 26px;border-radius:14px;font-weight:700;font-size:.98rem;
+  transition:background .2s,transform .15s,border-color .2s,color .2s;white-space:nowrap;
+}
+.btn:active{transform:translateY(1px) scale(.98)}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 12px 24px -12px rgba(217,43,43,.8)}
+.btn-red:hover{background:var(--red-dark)}
+.btn-ghost{border:1.5px solid rgba(255,255,255,.3);color:#fff}
+.btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.06)}
+
+/* ---------- Header ---------- */
+.header{
+  position:sticky;top:0;z-index:60;color:#fff;
+  background:var(--header-bg);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--header-line);
+}
+.header .container{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-family:Georgia,serif;font-size:1.4rem;font-weight:700;letter-spacing:.03em}
+.logo-mark{width:36px;height:36px;flex:none;border-radius:10px;object-fit:cover}
+.logo span{color:var(--red)}
+.nav{display:flex;gap:30px}
+.nav a{position:relative;font-size:.95rem;color:rgba(255,255,255,.78);transition:color .2s;padding:4px 0}
+.nav a::after{content:"";position:absolute;left:0;right:100%;bottom:-2px;height:2px;background:var(--red);transition:right .25s}
+.nav a:hover{color:#fff}
+.nav a:hover::after{right:0}
+.header-actions{display:flex;align-items:center;gap:10px}
+.cart-btn{
+  position:relative;display:inline-flex;align-items:center;gap:8px;
+  padding:9px 16px 9px 14px;border-radius:999px;background:var(--red);color:#fff;
+  font-weight:700;font-size:.9rem;transition:background .2s,transform .15s;
+}
+.cart-btn:hover{background:var(--red-dark)}
+.cart-btn:active{transform:scale(.96)}
+.cart-btn svg{width:18px;height:18px}
+.cart-count{
+  min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#fff;color:var(--red);
+  font-size:.78rem;font-weight:800;display:grid;place-items:center;line-height:1;
+  transition:transform .2s;
+}
+.cart-count.bump{animation:bump .35s ease}
+@keyframes bump{40%{transform:scale(1.45)}}
+.cart-btn.catch{animation:cartCatch .45s cubic-bezier(.3,1.5,.5,1)}
+@keyframes cartCatch{35%{transform:scale(1.13)}70%{transform:scale(.97)}}
+.fly-pizza{
+  position:fixed;z-index:110;display:block;margin:0;border-radius:16px;object-fit:cover;
+  pointer-events:none;will-change:transform,opacity;transform-origin:50% 50%;backface-visibility:hidden;
+  box-shadow:0 18px 34px -12px rgba(0,0,0,.45);
+}
+.burger{display:none;width:42px;height:42px;border-radius:12px;place-items:center;border:1px solid rgba(255,255,255,.2)}
+.burger svg{width:20px;height:20px}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;overflow:hidden;color:#fff;
+  background:
+    radial-gradient(700px 420px at 82% 30%,rgba(217,43,43,.38),transparent 65%),
+    radial-gradient(500px 300px at 8% 90%,rgba(217,150,43,.14),transparent 65%),
+    linear-gradient(165deg,#1a1310 0%,#24170f 55%,#1a1310 100%);
+}
+.hero .container{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px;padding:76px 0 92px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;
+  background:rgba(217,43,43,.16);border:1px solid rgba(217,43,43,.45);
+  color:#ff9d8f;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(217,43,43,.25)}
+.hero h1{font-size:clamp(2.5rem,6vw,4.5rem);margin:20px 0 18px}
+.hero h1 em{font-style:normal;color:#ff5a4d}
+.hero-lead{max-width:480px;color:rgba(255,255,255,.76);font-size:1.1rem;margin-bottom:32px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.hero-stats{display:flex;gap:36px;margin-top:46px}
+.hero-stats b{display:block;font-family:Georgia,serif;font-size:1.7rem;color:#fff;line-height:1.1}
+.hero-stats span{font-size:.82rem;color:rgba(255,255,255,.6)}
+.hero-visual{position:relative;display:grid;place-items:center;min-height:320px}
+.hero-pizza{width:min(470px,84vw);aspect-ratio:4/3;height:auto;object-fit:cover;border-radius:28px;border:1px solid rgba(255,255,255,.14);box-shadow:0 34px 60px -18px rgba(0,0,0,.65)}
+.hero-chip{
+  position:absolute;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:14px;
+  background:rgba(26,19,16,.82);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(8px);
+  font-size:.85rem;font-weight:600;box-shadow:0 14px 30px -12px rgba(0,0,0,.6);
+}
+.hero-chip i{font-style:normal;font-size:1.1rem}
+.hero-chip.one{top:8%;left:2%}
+.hero-chip.two{bottom:10%;right:0}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fly-pizza{display:none}.cart-btn.catch{animation:none}.reveal-ready .reveal{opacity:1!important;transform:none!important;transition:none!important}}
+
+/* ---------- Section heads ---------- */
+.section{padding:88px 0}
+.section-head{max-width:640px;margin:0 auto 48px;text-align:center}
+.section-tag{display:inline-block;margin-bottom:12px;color:var(--accent-text);font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.section-head h2{font-size:clamp(2rem,4.2vw,3rem);margin-bottom:14px}
+.section-head p{color:var(--muted);font-size:1.02rem}
+
+/* ---------- Menu ---------- */
+.menu{background:var(--beige);position:relative}
+.menu::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(var(--dots) 1px,transparent 1px);background-size:22px 22px}
+.menu .container{position:relative}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px}
+.pizza-card{
+  display:flex;flex-direction:column;padding:20px;border-radius:var(--radius);
+  background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);
+  transition:transform .25s,box-shadow .25s;
+}
+.pizza-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover)}
+.pizza-img{
+  aspect-ratio:4/3;margin-bottom:18px;border-radius:16px;overflow:hidden;
+  background:var(--pizza-img-bg);
+}
+.pizza-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.pizza-card:hover .pizza-img img{transform:scale(1.06)}
+.pizza-card h3{font-size:1.4rem;margin-bottom:6px}
+.pizza-desc{flex:1;margin-bottom:12px;color:var(--muted);font-size:.92rem}
+.pizza-meta{margin-bottom:16px;font-size:.8rem;font-weight:600;color:var(--muted-2)}
+.pizza-foot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.price{font-family:Georgia,serif;font-size:1.45rem;font-weight:700;white-space:nowrap}
+.add-btn{
+  padding:11px 16px;border-radius:12px;background:var(--red);color:#fff;
+  font-weight:700;font-size:.86rem;white-space:nowrap;transition:background .2s,transform .15s;
+}
+.add-btn:hover{background:var(--red-dark)}
+.add-btn:active{transform:scale(.95)}
+.add-btn.added{background:var(--green)}
+
+/* ---------- About ---------- */
+.about{background:var(--beige-2)}
+.about-grid{display:grid;grid-template-columns:.95fr 1.05fr;align-items:center;gap:56px}
+.about-art{
+  position:relative;display:grid;place-items:center;aspect-ratio:4/3;border-radius:28px;overflow:hidden;
+  background:radial-gradient(circle at 50% 35%,#33221a,#1a1310 75%);
+  box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.06);
+}
+.about-art img{width:100%;height:100%;object-fit:cover;display:block}
+.about-art .stamp{
+  position:absolute;right:20px;bottom:20px;padding:10px 16px;border-radius:14px;
+  background:var(--red);color:#fff;font-weight:800;font-size:.85rem;line-height:1.25;text-align:center;
+  transform:rotate(-4deg);box-shadow:0 12px 24px -10px rgba(0,0,0,.5);
+}
+.about-copy .section-tag{margin-bottom:10px}
+.about-copy h2{font-size:clamp(2rem,4vw,2.9rem);margin-bottom:16px}
+.about-copy > p{color:var(--muted);margin-bottom:26px;font-size:1.02rem}
+.about-list{display:grid;gap:14px;margin-bottom:30px}
+.about-list li{display:flex;gap:14px;align-items:flex-start}
+.about-list .tick{
+  flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+  background:var(--red);color:#fff;font-size:.8rem;font-weight:800;margin-top:2px;
+}
+.about-list b{display:block;font-size:.98rem}
+.about-list span{font-size:.88rem;color:var(--muted)}
+
+/* ---------- Reviews ---------- */
+.reviews{background:var(--beige)}
+.rating-panel{
+  display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;
+  padding:28px 34px;margin-bottom:28px;border-radius:var(--radius);
+  background:var(--dark);color:#fff;box-shadow:var(--shadow);border:1px solid var(--line);
+}
+.rating-score{display:flex;align-items:center;gap:20px}
+.rating-score strong{font-family:Georgia,serif;font-size:3.4rem;line-height:1;color:#ff5a4d}
+.stars{color:#f6b93b;font-size:1.15rem;letter-spacing:3px;line-height:1}
+.rating-score small{display:block;margin-top:6px;color:rgba(255,255,255,.65);font-size:.85rem}
+.rating-note{max-width:430px;color:rgba(255,255,255,.78);font-size:.95rem}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.review{
+  display:flex;flex-direction:column;gap:14px;padding:26px;border-radius:var(--radius);
+  background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);
+}
+.review .stars{font-size:.95rem}
+.review p{flex:1;color:var(--text-soft);font-size:.96rem}
+.review-author{display:flex;align-items:center;gap:12px}
+.avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none;font-weight:800;color:#fff;font-size:.95rem}
+.avatar.a1{background:#c0563b}.avatar.a2{background:#3f7d5a}.avatar.a3{background:#4a5fa8}
+.review-author b{display:block;font-size:.94rem}
+.review-author span{font-size:.8rem;color:var(--muted)}
+
+/* ---------- Contacts ---------- */
+.contacts{background:var(--contacts-bg);color:#fff}
+.contacts .section-head p{color:rgba(255,255,255,.7)}
+.contacts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:34px}
+.contact-card{
+  display:flex;gap:16px;align-items:flex-start;padding:26px;border-radius:var(--radius);
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+  transition:border-color .2s,transform .2s;
+}
+.contact-card:hover{border-color:rgba(217,43,43,.55);transform:translateY(-3px)}
+.contact-icon{
+  flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+  background:rgba(217,43,43,.18);color:#ff6a5c;font-size:1.25rem;
+}
+.contact-card small{display:block;margin-bottom:4px;color:rgba(255,255,255,.55);font-size:.8rem;text-transform:uppercase;letter-spacing:.1em}
+.contact-card b{display:block;font-size:1.05rem;margin-bottom:4px}
+.contact-card p,.contact-card a{color:rgba(255,255,255,.72);font-size:.9rem}
+.contact-card a:hover{color:#fff}
+.contacts-map{
+  position:relative;height:300px;margin-bottom:34px;border-radius:24px;overflow:hidden;
+  background:#17110d;border:1px solid rgba(255,255,255,.1);box-shadow:var(--shadow);
+}
+.contacts-map iframe{
+  position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#e9e2d6;
+  opacity:0;visibility:hidden;transition:opacity .45s ease,visibility .45s;
+}
+.contacts-map.map-ready iframe{opacity:1;visibility:visible}
+.map-fallback{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:18px;
+  padding:24px 28px;text-align:left;color:#fff;
+  background:radial-gradient(circle at 18% 15%,#33221a,#17110d 72%);
+  transition:opacity .35s ease,visibility .35s;
+}
+.contacts-map.map-ready .map-fallback{opacity:0;visibility:hidden}
+.map-fallback-icon{
+  flex:none;width:58px;height:58px;border-radius:18px;display:grid;place-items:center;
+  background:var(--red);font-size:1.6rem;box-shadow:0 12px 26px -10px rgba(217,43,43,.85);
+}
+.map-fallback b{display:block;font-family:Georgia,serif;font-size:1.4rem;line-height:1.25}
+.map-fallback p{max-width:560px;margin-top:5px;color:rgba(255,255,255,.7);font-size:.92rem}
+.contacts-cta{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:26px 30px;border-radius:var(--radius);background:var(--red)}
+.contacts-cta h3{font-size:1.5rem}
+.contacts-cta p{color:rgba(255,255,255,.85);font-size:.95rem}
+.contacts-cta .btn{background:#fff;color:var(--red)}
+.contacts-cta .btn:hover{background:#ffe9e6}
+
+/* ---------- Footer ---------- */
+.footer{background:var(--footer-bg);color:rgba(255,255,255,.6);font-size:.88rem;padding:28px 0 96px}
+.footer .container{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.footer a:hover{color:#fff}
+.footer nav{display:flex;gap:20px}
+
+/* ---------- Cart drawer ---------- */
+.overlay{position:fixed;inset:0;z-index:90;background:rgba(15,10,8,.6);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.overlay.open{opacity:1;visibility:visible}
+.drawer{
+  position:fixed;top:0;right:0;bottom:0;z-index:100;width:min(430px,100%);
+  display:flex;flex-direction:column;background:var(--card);
+  transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);
+  box-shadow:-24px 0 60px rgba(0,0,0,.35);
+}
+.drawer.open{transform:none}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;background:var(--dark);color:#fff}
+.drawer-head h3{font-size:1.3rem}
+.drawer-close{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:rgba(255,255,255,.1);font-size:1.1rem;transition:background .2s}
+.drawer-close:hover{background:rgba(255,255,255,.22)}
+.drawer-body{flex:1;overflow-y:auto;padding:18px 22px;display:flex;flex-direction:column;gap:12px}
+.cart-empty{margin:auto;text-align:center;color:var(--muted);padding:30px 10px}
+.cart-empty .big{display:block;width:104px;height:78px;margin:0 auto 14px;border-radius:14px;object-fit:cover}
+.cart-empty b{display:block;font-family:Georgia,serif;font-size:1.25rem;color:var(--text);margin-bottom:6px}
+.cart-item{display:grid;grid-template-columns:62px 1fr auto;gap:12px;align-items:center;padding:12px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.cart-item .thumb{width:62px;height:62px;border-radius:12px;overflow:hidden;background:var(--thumb-bg)}
+.cart-item .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.cart-item h4{font-family:Georgia,serif;font-size:1rem;margin-bottom:2px}
+.cart-item .unit{font-size:.8rem;color:var(--muted)}
+.qty{display:inline-flex;align-items:center;gap:6px;margin-top:8px}
+.qty button{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--soft);font-weight:800;font-size:1rem;transition:background .2s}
+.qty button:hover{background:var(--soft-2)}
+.qty span{min-width:20px;text-align:center;font-weight:700;font-size:.92rem}
+.cart-item .line{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.cart-item .line b{font-family:Georgia,serif;font-size:1.02rem;white-space:nowrap}
+.remove{font-size:.78rem;color:var(--muted);text-decoration:underline;text-underline-offset:2px;transition:color .2s}
+.remove:hover{color:var(--red)}
+.drawer-foot{padding:18px 22px 22px;border-top:1px solid var(--line);background:var(--surface)}
+.total-row{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px}
+.total-row span{color:var(--muted)}
+.total-row b{font-family:Georgia,serif;font-size:1.6rem}
+.checkout-btn{width:100%;padding:15px;border-radius:14px;background:var(--red);color:#fff;font-weight:800;font-size:1rem;transition:background .2s,opacity .2s}
+.checkout-btn:hover{background:var(--red-dark)}
+.checkout-btn:disabled{opacity:.45;cursor:not-allowed}
+/* ---------- Order modal ---------- */
+.order-modal{
+  position:fixed;inset:0;z-index:130;display:flex;align-items:center;justify-content:center;
+  padding:18px;opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .25s ease,visibility 0s linear .25s;
+}
+.order-modal.open{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .25s ease,visibility 0s linear 0s}
+.order-backdrop{position:absolute;inset:0;background:rgba(15,10,8,.72);backdrop-filter:blur(5px)}
+.order-dialog{
+  position:relative;width:min(520px,100%);max-height:calc(100vh - 36px);max-height:calc(100dvh - 36px);
+  overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  padding:30px;border-radius:26px;background:var(--card);border:1px solid var(--line);
+  box-shadow:0 34px 80px -20px rgba(0,0,0,.7);transform:translateY(18px) scale(.97);
+  transition:transform .32s cubic-bezier(.2,.8,.2,1);
+}
+.order-modal.open .order-dialog{transform:none}
+.order-dialog [hidden]{display:none!important}
+.order-close{
+  position:absolute;top:18px;right:18px;z-index:2;width:38px;height:38px;border-radius:11px;
+  display:grid;place-items:center;background:var(--soft);color:var(--text);font-size:1.05rem;
+  transition:background .2s,color .2s;
+}
+.order-close:hover{background:var(--soft-2);color:var(--red)}
+.order-head{padding-right:44px;margin-bottom:20px}
+.order-tag{display:block;margin-bottom:7px;color:var(--accent-text);font-size:.75rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+.order-head h3{font-size:1.75rem;margin-bottom:6px}
+.order-head p{color:var(--muted);font-size:.93rem}
+.order-switch{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;padding:5px;margin-bottom:18px;border-radius:15px;background:var(--soft)}
+.order-switch label{position:relative;cursor:pointer}
+.order-switch input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.order-switch span{
+  display:block;padding:10px 12px;border-radius:11px;text-align:center;
+  font-size:.92rem;font-weight:700;color:var(--muted);transition:background .2s,color .2s,box-shadow .2s;
+}
+.order-switch input:checked + span{background:var(--seg-active);color:var(--text);box-shadow:var(--seg-shadow)}
+.order-switch input:focus-visible + span{outline:2px solid var(--red);outline-offset:2px}
+.order-pickup-note{margin:-6px 0 16px;padding:10px 13px;border-radius:12px;background:var(--pickup-bg);color:var(--pickup-text);font-size:.86rem}
+.order-form{display:flex;flex-direction:column;gap:14px}
+.field label{display:block;margin-bottom:6px;font-size:.86rem;font-weight:700;color:var(--text)}
+.field .req{color:var(--red)}
+.field input{
+  width:100%;padding:13px 15px;border-radius:13px;border:1.5px solid var(--input-line);
+  background:var(--input-bg);color:var(--text);font:inherit;font-size:1rem;
+  transition:border-color .2s,box-shadow .2s,background .2s;
+}
+.field input::placeholder{color:var(--placeholder)}
+.field input:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 4px rgba(217,43,43,.16)}
+.field.invalid label{color:var(--red-text)}
+.field.invalid input{border-color:var(--red);background:var(--invalid-bg);box-shadow:0 0 0 4px rgba(217,43,43,.16)}
+.field-error{display:none;margin-top:6px;color:var(--red-text);font-size:.82rem;font-weight:600;line-height:1.35}
+.field.invalid .field-error{display:block}
+.order-sum{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:2px;padding-top:14px;border-top:1px dashed var(--line-strong)}
+.order-sum span{color:var(--muted);font-size:.92rem}
+.order-sum b{font-family:Georgia,serif;font-size:1.4rem}
+.order-submit{
+  width:100%;padding:15px 18px;border-radius:14px;background:var(--red);color:#fff;
+  font-weight:800;font-size:1rem;box-shadow:0 14px 26px -14px rgba(217,43,43,.85);
+  transition:background .2s,transform .15s;
+}
+.order-submit:hover{background:var(--red-dark)}
+.order-submit:active{transform:translateY(1px)}
+.order-success{padding:14px 4px 4px;text-align:center}
+.order-success-icon{
+  width:78px;height:78px;margin:0 auto 20px;border-radius:50%;display:grid;place-items:center;
+  background:var(--green);color:#fff;font-size:2.1rem;box-shadow:0 14px 30px -12px rgba(47,143,78,.7);
+}
+.order-success h3{font-size:1.8rem;margin-bottom:10px}
+.order-success-text{max-width:420px;margin:0 auto 10px;font-size:1.05rem;line-height:1.55;text-wrap:balance}
+.order-success-meta{margin:0 auto 22px;color:var(--muted);font-size:.87rem;line-height:1.5}
+.order-success-btn{min-width:180px}
+@media (max-height:520px){
+  .order-success{padding-top:0}
+  .order-success-icon{width:58px;height:58px;margin-bottom:12px;font-size:1.7rem}
+  .order-success h3{font-size:1.5rem;margin-bottom:6px}
+  .order-success-text{margin-bottom:6px;font-size:.98rem}
+  .order-success-meta{margin-bottom:14px}
+  .order-success-btn{padding:11px 24px}
+}
+@media (prefers-reduced-motion:reduce){
+  .order-modal,.order-modal.open,.order-dialog{transition:none!important}
+  body,.header,.menu,.about,.reviews,.contacts,.footer,.review,.drawer-foot,.cart-item,.theme-toggle,.theme-toggle svg{transition:none!important}
+}
+.toast{
+  position:fixed;left:50%;bottom:26px;z-index:120;max-width:90vw;padding:12px 20px;border-radius:14px;
+  background:var(--toast-bg);color:var(--toast-text);font-size:.9rem;font-weight:600;text-align:center;
+  box-shadow:0 16px 30px -10px rgba(0,0,0,.5);opacity:0;visibility:hidden;
+  transform:translate(-50%,20px);transition:opacity .3s,transform .3s,visibility .3s;
+}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+/* ---------- Theme toggle ---------- */
+body,.header,.menu,.about,.reviews,.contacts,.footer,.review,.drawer-foot,.cart-item{
+  transition:background-color .3s ease,color .3s ease,border-color .3s ease;
+}
+.theme-toggle{
+  position:fixed;right:22px;bottom:22px;z-index:80;
+  width:52px;height:52px;border-radius:50%;display:grid;place-items:center;
+  background:var(--card);color:var(--text);border:1px solid var(--line-strong);
+  box-shadow:0 14px 30px -12px rgba(0,0,0,.55);
+  transition:background-color .25s ease,color .25s ease,border-color .25s ease,transform .2s ease,box-shadow .2s ease;
+}
+.theme-toggle:hover{transform:translateY(-3px);border-color:var(--red);color:var(--accent-text);box-shadow:0 18px 34px -12px rgba(0,0,0,.6)}
+.theme-toggle:active{transform:scale(.94)}
+.theme-toggle:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.theme-toggle svg{width:22px;height:22px;grid-area:1/1;transition:opacity .25s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+.theme-toggle .icon-sun{opacity:1;transform:none}
+.theme-toggle .icon-moon{opacity:0;transform:rotate(70deg) scale(.5)}
+html[data-theme="light"] .theme-toggle .icon-sun{opacity:0;transform:rotate(-70deg) scale(.5)}
+html[data-theme="light"] .theme-toggle .icon-moon{opacity:1;transform:none}
+
+/* ---------- Scroll reveal ---------- */
+.reveal-ready .reveal{
+  opacity:0;transform:translateY(28px);
+  transition:opacity .65s cubic-bezier(.2,.7,.2,1),transform .72s cubic-bezier(.2,.7,.2,1);
+  transition-delay:var(--reveal-delay,0ms);
+  will-change:opacity,transform;
+}
+.reveal-ready .reveal.in{opacity:1;transform:none}
+
+/* ---------- Responsive ---------- */
+@media (max-width:960px){
+  .hero .container{grid-template-columns:1fr;text-align:center;padding:56px 0 70px}
+  .hero-lead{margin-inline:auto}
+  .hero-actions,.hero-stats{justify-content:center}
+  .hero-visual{order:-1;min-height:0}
+  .hero-pizza{width:min(340px,84vw)}
+  .about-grid{grid-template-columns:1fr;gap:36px}
+  .about-art{max-width:440px;margin-inline:auto;width:100%}
+  .reviews-grid{grid-template-columns:1fr}
+  .contacts-grid{grid-template-columns:1fr}
+}
+@media (max-width:860px){
+  .nav{
+    position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:0;
+    padding:8px 4%;background:var(--dark);border-bottom:1px solid rgba(255,255,255,.08);
+    max-height:0;overflow:hidden;transition:max-height .3s ease;
+  }
+  .nav.open{max-height:300px}
+  .nav a{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:1rem}
+  .nav a::after{display:none}
+  .burger{display:grid}
+}
+@media (max-width:600px){
+  .section{padding:64px 0}
+  .rating-panel{padding:22px;flex-direction:column;text-align:center}
+  .rating-score{flex-direction:column;gap:10px}
+  .hero-stats{gap:24px;flex-wrap:wrap}
+  .cart-btn .label{display:none}
+  .cart-btn{padding:9px 12px}
+  .contacts-cta{padding:22px;text-align:center;justify-content:center}
+  .order-modal{padding:12px}
+  .order-dialog{padding:24px 18px 20px;border-radius:22px;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px)}
+  .order-close{top:12px;right:12px}
+  .order-head{padding-right:36px}
+  .order-head h3{font-size:1.55rem}
+  .order-success{padding-top:20px}
+  .map-fallback{flex-direction:column;text-align:center;gap:12px;padding:22px}
+  .pizza-foot{flex-direction:column;align-items:stretch}
+  .pizza-foot .add-btn,.pizza-foot .price{text-align:center;justify-content:center}
+  .add-btn{padding:13px 16px}
+  .theme-toggle{right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:48px;height:48px}
+  .theme-toggle svg{width:20px;height:20px}
+  .toast{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+}
+</style>
+<script>
+(function () {
+  try {
+    if (localStorage.getItem('forno-theme') === 'light') document.documentElement.setAttribute('data-theme', 'light');
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+<header class="header" id="top">
+  <div class="container">
+    <a class="logo" href="#top" aria-label="Форно — на главную">
+      <img class="logo-mark" src="images/rimskaya.jpg" alt="" width="72" height="72">
+      Форно<span>.</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Основная навигация">
+      <a href="#menu">Меню</a>
+      <a href="#about">О тесте</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <div class="header-actions">
+      <button class="cart-btn" id="cartOpen" type="button" aria-label="Открыть корзину">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/>
+          <path d="M2.5 3.5h2.6l2.4 11.2a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.2l1.6-7.3H6.2"/>
+        </svg>
+        <span class="label">Корзина</span>
+        <span class="cart-count" id="cartCount" aria-live="polite">0</span>
+      </button>
+      <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-copy">
+      <span class="eyebrow">Дровяная печь · доставка за 60 минут</span>
+      <h1>Пицца и <em>не только!</em></h1>
+      <p class="hero-lead">Тонкое тесто холодного брожения, томаты из Италии и щедрая порция начинки. Готовим при 450 °C — прямо у вас на глазах.</p>
+      <div class="hero-actions">
+        <a class="btn btn-red" href="#menu">Смотреть меню</a>
+        <a class="btn btn-ghost" href="#contacts">Заказать доставку</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>12 лет</b><span>у печи каждый день</span></div>
+        <div><b>4.9 / 5</b><span>средний рейтинг гостей</span></div>
+        <div><b>25 мин</b><span>готовим любую пиццу</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img class="hero-pizza" src="images/hero.jpg" alt="Горячая пицца с томатами и розмарином из дровяной печи" width="1200" height="900" fetchpriority="high">
+      <div class="hero-chip one"><i>🔥</i> Печь на дровах, 450 °C</div>
+      <div class="hero-chip two"><i>🛵</i> Бесплатная доставка от 900 ₽</div>
+    </div>
+  </div>
+</section>
+
+<section class="section menu" id="menu">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-tag">Наше меню</span>
+      <h2>Горячая пицца из печи</h2>
+      <p>Тесто холодного брожения 48 часов, итальянские томаты и сыр, который тянется. Выбирайте и добавляйте в корзину.</p>
+    </div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </div>
+</section>
+
+<section class="section about" id="about">
+  <div class="container about-grid">
+    <div class="about-art">
+      <img src="images/dough.jpg" alt="Руки месят тесто на деревянном столе в муке" width="480" height="320">
+      <div class="stamp">48 часов<br>брожения</div>
+    </div>
+    <div class="about-copy">
+      <span class="section-tag">О тесте</span>
+      <h2>Тесто, ради которого возвращаются</h2>
+      <p>Мы не торопимся: наше тесто созревает 48 часов при постоянной температуре. Поэтому оно получается лёгким, ароматным и не тяжелит даже после большой пиццы.</p>
+      <ul class="about-list">
+        <li><span class="tick">✓</span><div><b>Мука итальянского помола</b><span>Тонкий вкус и эластичная основа, которая не рвётся под начинкой.</span></div></li>
+        <li><span class="tick">✓</span><div><b>Холодное брожение 48 часов</b><span>Меньше дрожжей, больше вкуса и лёгкости для пищеварения.</span></div></li>
+        <li><span class="tick">✓</span><div><b>Дровяная печь 450 °C</b><span>Корочка румянится за 90 секунд и остаётся хрустящей до последнего куска.</span></div></li>
+        <li><span class="tick">✓</span><div><b>Только свежие продукты</b><span>Томаты, сыр моцарелла и зелень приезжают к нам каждое утро.</span></div></li>
+      </ul>
+      <a class="btn btn-red" href="#menu">Попробовать нашу пиццу</a>
+    </div>
+  </div>
+</section>
+
+<section class="section reviews" id="reviews">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-tag">Отзывы гостей</span>
+      <h2>Нам доверяют вкус</h2>
+      <p>Каждый день мы читаем отзывы и готовим ещё лучше. Вот что говорят наши гости.</p>
+    </div>
+    <div class="rating-panel">
+      <div class="rating-score">
+        <strong>4.9</strong>
+        <div>
+          <div class="stars" aria-label="Рейтинг 4.9 из 5">★★★★★</div>
+          <small>Средняя оценка на основе 1 248 отзывов</small>
+        </div>
+      </div>
+      <p class="rating-note">98% гостей рекомендуют пиццерию «Форно» друзьям. Спасибо, что выбираете нас!</p>
+    </div>
+    <div class="reviews-grid">
+      <article class="review">
+        <div class="stars" aria-label="Оценка 5 из 5">★★★★★</div>
+        <p>«Заказываем каждую пятницу. Тесто тонкое и хрустящее, а Пепперони — лучшая в городе. Привезли за 35 минут, пицца ещё горячая!»</p>
+        <div class="review-author">
+          <div class="avatar a1" aria-hidden="true">АК</div>
+          <div><b>Анна Ковалёва</b><span>Постоянная гостья</span></div>
+        </div>
+      </article>
+      <article class="review">
+        <div class="stars" aria-label="Оценка 5 из 5">★★★★★</div>
+        <p>«Креветки и томаты — неожиданное сочетание, которое стало моим любимым. Чувствуется, что продукты свежие. Отдельное спасибо за сервис».</p>
+        <div class="review-author">
+          <div class="avatar a2" aria-hidden="true">ДС</div>
+          <div><b>Дмитрий Соколов</b><span>Заказывает с 2021 года</span></div>
+        </div>
+      </article>
+      <article class="review">
+        <div class="stars" aria-label="Оценка 5 из 5">★★★★★</div>
+        <p>«Самая вкусная Деревенская, что я пробовала. Уютная атмосфера, приветливые официанты и пицца, которая не тяжелит. Обязательно вернёмся!»</p>
+        <div class="review-author">
+          <div class="avatar a3" aria-hidden="true">МЛ</div>
+          <div><b>Мария Лебедева</b><span>Гостья заведения</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section contacts" id="contacts">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-tag">Контакты</span>
+      <h2>Ждём вас в гостях</h2>
+      <p>Заходите в пиццерию или закажите доставку — мы рядом.</p>
+    </div>
+    <div class="contacts-grid">
+      <div class="contact-card">
+        <div class="contact-icon" aria-hidden="true">📍</div>
+        <div>
+          <small>Адрес</small>
+          <b>ул. Итальянская, 12</b>
+          <p>Центр города, вход со стороны бульвара</p>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon" aria-hidden="true">📞</div>
+        <div>
+          <small>Телефон</small>
+          <b><a href="tel:+74951234567">+7 (495) 123-45-67</a></b>
+          <p>Принимаем заказы на доставку и брони столов</p>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon" aria-hidden="true">🕒</div>
+        <div>
+          <small>Время работы</small>
+          <b>Пн–Чт: 11:00–23:00</b>
+          <p>Пт–Вс: 11:00–00:00 · доставка до 23:30</p>
+        </div>
+      </div>
+    </div>
+    <div class="contacts-map" id="contactsMap">
+      <iframe data-src="https://www.openstreetmap.org/export/embed.html?bbox=37.6054%2C55.7581%2C37.6324%2C55.7623&amp;layer=mapnik&amp;marker=55.7602%2C37.6189" title="Карта OpenStreetMap: пиццерия «Форно», ул. Итальянская, 12"></iframe>
+      <div class="map-fallback">
+        <span class="map-fallback-icon" aria-hidden="true">📍</span>
+        <div>
+          <b>ул. Итальянская, 12</b>
+          <p class="map-fallback-note">Карта OpenStreetMap · центр города, вход со стороны бульвара.</p>
+        </div>
+      </div>
+    </div>
+    <div class="contacts-cta">
+      <div>
+        <h3>Голодны? Мы уже топим печь!</h3>
+        <p>Позвоните нам — соберём заказ за пару минут.</p>
+      </div>
+      <a class="btn" href="tel:+74951234567">Позвонить в пиццерию</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <span>© 2026 Пиццерия «Форно». Все права защищены.</span>
+    <nav aria-label="Навигация в подвале">
+      <a href="#menu">Меню</a>
+      <a href="#about">О тесте</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Корзина">
+  <div class="drawer-head">
+    <h3 id="drawerTitle">Ваша корзина</h3>
+    <button class="drawer-close" id="cartClose" type="button" aria-label="Закрыть корзину">✕</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot" id="drawerFoot">
+    <div class="total-row"><span>Итого</span><b id="cartTotal">0 ₽</b></div>
+    <button class="checkout-btn" id="checkoutBtn" type="button">Оформить заказ</button>
+  </div>
+</aside>
+
+<div class="order-modal" id="orderModal" aria-hidden="true">
+  <div class="order-backdrop" data-order-close></div>
+  <div class="order-dialog" id="orderDialog" role="dialog" aria-modal="true" aria-labelledby="orderTitle" aria-describedby="orderLead">
+    <button class="order-close" type="button" data-order-close aria-label="Закрыть оформление заказа">✕</button>
+    <div class="order-view" id="orderFormView">
+      <div class="order-head">
+        <span class="order-tag">Оформление заказа</span>
+        <h3 id="orderTitle">Почти готово!</h3>
+        <p id="orderLead">Укажите контакты и способ получения — мы соберём заказ и свяжемся с вами.</p>
+      </div>
+      <form class="order-form" id="orderForm" novalidate>
+        <div class="order-switch" role="radiogroup" aria-label="Способ получения заказа">
+          <label>
+            <input type="radio" name="orderMethod" value="pickup">
+            <span>Самовывоз</span>
+          </label>
+          <label>
+            <input type="radio" name="orderMethod" value="delivery" checked>
+            <span>Доставка</span>
+          </label>
+        </div>
+        <p class="order-pickup-note" id="orderPickupNote" hidden>Забрать заказ можно по адресу: ул. Итальянская, 12.</p>
+        <div class="field" id="orderFieldName">
+          <label for="orderName">Имя <span class="req" aria-hidden="true">*</span></label>
+          <input id="orderName" name="orderName" type="text" autocomplete="name" placeholder="Например, Анна" required aria-required="true" aria-describedby="orderNameError">
+          <small class="field-error" id="orderNameError"></small>
+        </div>
+        <div class="field" id="orderFieldPhone">
+          <label for="orderPhone">Телефон <span class="req" aria-hidden="true">*</span></label>
+          <input id="orderPhone" name="orderPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required aria-required="true" aria-describedby="orderPhoneError">
+          <small class="field-error" id="orderPhoneError"></small>
+        </div>
+        <div class="field" id="orderFieldAddress">
+          <label for="orderAddress">Адрес доставки <span class="req" aria-hidden="true">*</span></label>
+          <input id="orderAddress" name="orderAddress" type="text" autocomplete="street-address" placeholder="Улица, дом, квартира" required aria-required="true" aria-describedby="orderAddressError">
+          <small class="field-error" id="orderAddressError"></small>
+        </div>
+        <div class="order-sum"><span>Итого к оплате</span><b id="orderTotal">0 ₽</b></div>
+        <button class="order-submit" type="submit">Отправить заказ</button>
+      </form>
+    </div>
+    <div class="order-success" id="orderSuccess" hidden>
+      <div class="order-success-icon" aria-hidden="true">✓</div>
+      <h3 id="orderSuccessTitle">Заказ принят!</h3>
+      <p class="order-success-text" id="orderSuccessText">Спасибо! Мы свяжемся с вами в течение 5 минут</p>
+      <p class="order-success-meta" id="orderSuccessMeta"></p>
+      <button class="btn btn-red order-success-btn" id="orderSuccessClose" type="button" data-order-close>Отлично!</button>
+    </div>
+  </div>
+</div>
+
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Включить светлую тему" title="Включить светлую тему">
+  <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="4.2"/>
+    <path d="M12 2.2v2.4M12 19.4v2.4M2.2 12h2.4M19.4 12h2.4M5.1 5.1l1.7 1.7M17.2 17.2l1.7 1.7M18.9 5.1l-1.7 1.7M6.8 17.2l-1.7 1.7"/>
+  </svg>
+  <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6 8.6 8.6 0 1 0 20.4 14.2z"/>
+  </svg>
+</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- Тема ---------- */
+  var themeBtn = document.getElementById('themeToggle');
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+
+  function currentTheme() {
+    return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  }
+
+  function applyTheme(theme, persist) {
+    var light = theme === 'light';
+    if (light) document.documentElement.setAttribute('data-theme', 'light');
+    else document.documentElement.removeAttribute('data-theme');
+    if (themeBtn) {
+      var label = light ? 'Включить тёмную тему' : 'Включить светлую тему';
+      themeBtn.setAttribute('aria-label', label);
+      themeBtn.setAttribute('title', label);
+    }
+    if (themeMeta) themeMeta.setAttribute('content', light ? '#f4e9d6' : '#15100e');
+    if (persist) {
+      try { localStorage.setItem('forno-theme', theme); } catch (e) {}
+    }
+  }
+
+  applyTheme(currentTheme(), false);
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      applyTheme(currentTheme() === 'light' ? 'dark' : 'light', true);
+    });
+  }
+
+  /* ---------- Меню ---------- */
+  var PIZZAS = [
+    { id: 'rimskaya', name: 'Римская', price: 649, img: 'images/rimskaya.jpg', desc: 'Томаты, моцарелла, свежий базилик и оливковое масло.', meta: '30 см · тонкое тесто' },
+    { id: 'appetitnaya', name: 'Аппетитная', price: 749, img: 'images/appetitnaya.jpg', desc: 'Ветчина, шампиньоны, моцарелла, оливки и сладкий перец.', meta: '30 см · тонкое тесто' },
+    { id: 'pepperoni', name: 'Пепперони', price: 699, img: 'images/pepperoni.jpg', desc: 'Острая салями, моцарелла и фирменный томатный соус.', meta: '30 см · тонкое тесто' },
+    { id: 'siciliyskaya', name: 'Сицилийская', price: 799, img: 'images/siciliyskaya.jpg', desc: 'Бекон, острые колбаски, красный лук и перец чили.', meta: '30 см · тонкое тесто' },
+    { id: 'shrimp', name: 'Креветки и томаты', price: 899, img: 'images/shrimp.jpg', desc: 'Тигровые креветки, томаты черри, руккола и сливочный соус.', meta: '30 см · тонкое тесто' },
+    { id: 'derevenskaya', name: 'Деревенская', price: 679, img: 'images/derevenskaya.jpg', desc: 'Картофель, шампиньоны, лук, зелень и сметанный соус.', meta: '30 см · тонкое тесто' }
+  ];
+
+  function pizzaImg(p, alt) {
+    return '<img src="' + p.img + '" alt="' + alt + '" width="900" height="675">';
+  }
+
+  function formatPrice(n) {
+    return n.toLocaleString('ru-RU') + ' ₽';
+  }
+
+  function byId(id) {
+    for (var i = 0; i < PIZZAS.length; i++) if (PIZZAS[i].id === id) return PIZZAS[i];
+    return null;
+  }
+
+  /* ---------- Состояние ---------- */
+  var cart = new Map();
+
+  try {
+    var saved = JSON.parse(localStorage.getItem('forno-cart') || '[]');
+    if (Array.isArray(saved)) {
+      saved.forEach(function (entry) {
+        var id = entry[0], qty = Math.floor(Number(entry[1]));
+        if (byId(id) && qty > 0) cart.set(id, Math.min(99, qty));
+      });
+    }
+  } catch (e) { /* localStorage недоступен — работаем без сохранения */ }
+
+  function save() {
+    try { localStorage.setItem('forno-cart', JSON.stringify(Array.from(cart))); } catch (e) {}
+  }
+
+  /* ---------- Элементы ---------- */
+  var el = {
+    grid: document.getElementById('menuGrid'),
+    drawer: document.getElementById('drawer'),
+    overlay: document.getElementById('overlay'),
+    body: document.getElementById('drawerBody'),
+    foot: document.getElementById('drawerFoot'),
+    total: document.getElementById('cartTotal'),
+    count: document.getElementById('cartCount'),
+    cartBtn: document.getElementById('cartOpen'),
+    title: document.getElementById('drawerTitle'),
+    checkout: document.getElementById('checkoutBtn'),
+    toast: document.getElementById('toast'),
+    nav: document.getElementById('nav'),
+    burger: document.getElementById('burger')
+  };
+
+  /* ---------- Элементы окна оформления ---------- */
+  var orderEl = {
+    modal: document.getElementById('orderModal'),
+    dialog: document.getElementById('orderDialog'),
+    formView: document.getElementById('orderFormView'),
+    success: document.getElementById('orderSuccess'),
+    successMeta: document.getElementById('orderSuccessMeta'),
+    successClose: document.getElementById('orderSuccessClose'),
+    form: document.getElementById('orderForm'),
+    name: document.getElementById('orderName'),
+    phone: document.getElementById('orderPhone'),
+    address: document.getElementById('orderAddress'),
+    total: document.getElementById('orderTotal'),
+    fieldName: document.getElementById('orderFieldName'),
+    fieldPhone: document.getElementById('orderFieldPhone'),
+    fieldAddress: document.getElementById('orderFieldAddress'),
+    nameError: document.getElementById('orderNameError'),
+    phoneError: document.getElementById('orderPhoneError'),
+    addressError: document.getElementById('orderAddressError'),
+    pickupNote: document.getElementById('orderPickupNote')
+  };
+
+  /* ---------- Отрисовка меню ---------- */
+  el.grid.innerHTML = PIZZAS.map(function (p) {
+    return '<article class="pizza-card" data-id="' + p.id + '">' +
+      '<div class="pizza-img">' + pizzaImg(p, 'Пицца «' + p.name + '»', true) + '</div>' +
+      '<h3>' + p.name + '</h3>' +
+      '<p class="pizza-desc">' + p.desc + '</p>' +
+      '<div class="pizza-meta">' + p.meta + '</div>' +
+      '<div class="pizza-foot">' +
+        '<span class="price">' + formatPrice(p.price) + '</span>' +
+        '<button class="add-btn" type="button" data-add="' + p.id + '">Добавить в корзину</button>' +
+      '</div>' +
+    '</article>';
+  }).join('');
+
+  /* ---------- Корзина ---------- */
+  function totals() {
+    var count = 0, sum = 0;
+    cart.forEach(function (qty, id) {
+      var p = byId(id);
+      if (!p) return;
+      count += qty;
+      sum += p.price * qty;
+    });
+    return { count: count, sum: sum };
+  }
+
+  function renderCart() {
+    var t = totals();
+    el.count.textContent = t.count;
+    el.total.textContent = formatPrice(t.sum);
+    el.checkout.disabled = t.count === 0;
+    el.foot.hidden = false;
+    el.title.textContent = t.count ? 'Ваша корзина · ' + t.count : 'Ваша корзина';
+
+    if (t.count === 0) {
+      el.body.innerHTML =
+        '<div class="cart-empty">' +
+          '<img class="big" src="' + PIZZAS[0].img + '" alt="Пицца Маргарита" width="208" height="156">' +
+          '<b>Корзина пока пуста</b>' +
+          '<p>Добавьте пиццу из меню — и она появится здесь.</p>' +
+        '</div>';
+      return;
+    }
+
+    var html = '';
+    cart.forEach(function (qty, id) {
+      var p = byId(id);
+      if (!p) return;
+      html += '<div class="cart-item">' +
+        '<div class="thumb">' + pizzaImg(p, '', false) + '</div>' +
+        '<div>' +
+          '<h4>' + p.name + '</h4>' +
+          '<div class="unit">' + formatPrice(p.price) + ' / шт.</div>' +
+          '<div class="qty">' +
+            '<button type="button" data-dec="' + id + '" aria-label="Уменьшить количество: ' + p.name + '">−</button>' +
+            '<span>' + qty + '</span>' +
+            '<button type="button" data-inc="' + id + '" aria-label="Увеличить количество: ' + p.name + '">+</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="line">' +
+          '<b>' + formatPrice(p.price * qty) + '</b>' +
+          '<button class="remove" type="button" data-remove="' + id + '">Удалить</button>' +
+        '</div>' +
+      '</div>';
+    });
+    el.body.innerHTML = html;
+  }
+
+  function renderAll(bump) {
+    renderCart();
+    if (bump) {
+      el.count.classList.remove('bump');
+      void el.count.offsetWidth;
+      el.count.classList.add('bump');
+    }
+  }
+
+  /* ---------- Полёт фото в корзину ---------- */
+  function prefersReducedMotion() {
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
+  function pulseCart() {
+    el.cartBtn.classList.remove('catch');
+    void el.cartBtn.offsetWidth;
+    el.cartBtn.classList.add('catch');
+    setTimeout(function () { el.cartBtn.classList.remove('catch'); }, 470);
+  }
+
+  function flyToCart(btn) {
+    if (prefersReducedMotion()) return;
+    var card = btn.closest('.pizza-card');
+    var img = card && card.querySelector('.pizza-img img');
+    if (!img || !el.cartBtn) return;
+
+    var from = img.getBoundingClientRect();
+    var to = el.cartBtn.getBoundingClientRect();
+    if (!from.width || !from.height || !to.width) return;
+
+    var fly = document.createElement('img');
+    fly.className = 'fly-pizza';
+    fly.src = img.currentSrc || img.src;
+    fly.alt = '';
+    fly.setAttribute('aria-hidden', 'true');
+    fly.style.left = from.left + 'px';
+    fly.style.top = from.top + 'px';
+    fly.style.width = from.width + 'px';
+    fly.style.height = from.height + 'px';
+    document.body.appendChild(fly);
+
+    var sx = from.left + from.width / 2, sy = from.top + from.height / 2;
+    var ex = to.left + to.width / 2, ey = to.top + to.height / 2;
+    var dir = ex >= sx ? 1 : -1;
+    /* дуга вверх, чтобы фото «перелетало» по красивой траектории */
+    var lift = Math.max(80, Math.min(200, Math.abs(ex - sx) * 0.3 + 80));
+    var cx = (sx + ex) / 2, cy = Math.min(sy, ey) - lift;
+    var endScale = Math.max(0.07, 28 / from.width);
+    var dur = 680, start = null, finished = false, rafId = 0;
+    var raf = window.requestAnimationFrame || function (cb) { return setTimeout(function () { cb(Date.now()); }, 16); };
+    var caf = window.cancelAnimationFrame || clearTimeout;
+
+    function cleanup() {
+      if (finished) return;
+      finished = true;
+      if (rafId) caf(rafId);
+      fly.remove();
+      pulseCart();
+    }
+
+    function frame(now) {
+      if (finished) return;
+      if (!fly.parentNode) { finished = true; return; }
+      if (start === null) start = now;
+      var t = Math.min(1, (now - start) / dur);
+      var p = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      var x = (1 - p) * (1 - p) * sx + 2 * (1 - p) * p * cx + p * p * ex;
+      var y = (1 - p) * (1 - p) * sy + 2 * (1 - p) * p * cy + p * p * ey;
+      var scale = 1 - (1 - endScale) * p;
+      var rot = Math.sin(p * Math.PI) * dir * 9;
+      var op = t < 0.82 ? 1 : Math.max(0, 1 - (t - 0.82) / 0.18);
+      fly.style.transform = 'translate(' + (x - sx).toFixed(1) + 'px,' + (y - sy).toFixed(1) + 'px) rotate(' + rot.toFixed(2) + 'deg) scale(' + scale.toFixed(3) + ')';
+      fly.style.opacity = op.toFixed(3);
+      if (t < 1) rafId = raf(frame);
+      else cleanup();
+    }
+
+    rafId = raf(frame);
+    /* страховка: если вкладка свёрнута и кадры не приходят — просто убираем клон */
+    setTimeout(cleanup, dur + 350);
+  }
+
+  function addToCart(id) {
+    if (!byId(id)) return;
+    cart.set(id, Math.min(99, (cart.get(id) || 0) + 1));
+    save();
+    renderAll(true);
+    toast(byId(id).name + ' — добавлено в корзину');
+  }
+
+  function changeQty(id, delta) {
+    if (!cart.has(id)) return;
+    var q = cart.get(id) + delta;
+    if (q <= 0) cart.delete(id);
+    else cart.set(id, Math.min(99, q));
+    save();
+    renderAll(false);
+  }
+
+  function removeItem(id) {
+    cart.delete(id);
+    save();
+    renderAll(false);
+  }
+
+  /* ---------- Оформление заказа (имитация отправки) ---------- */
+  var orderDone = false;
+
+  function orderFields() {
+    return [
+      { field: orderEl.fieldName, input: orderEl.name, error: orderEl.nameError, message: 'Укажите имя' },
+      { field: orderEl.fieldPhone, input: orderEl.phone, error: orderEl.phoneError, message: 'Укажите телефон' },
+      { field: orderEl.fieldAddress, input: orderEl.address, error: orderEl.addressError, message: 'Укажите адрес доставки' }
+    ];
+  }
+
+  function setOrderError(field, input, error, message) {
+    var invalid = !!message;
+    field.classList.toggle('invalid', invalid);
+    input.setAttribute('aria-invalid', String(invalid));
+    error.textContent = message || '';
+  }
+
+  function clearOrderError(item) {
+    setOrderError(item.field, item.input, item.error, '');
+  }
+
+  function clearOrderErrors() {
+    orderFields().forEach(clearOrderError);
+  }
+
+  function orderMethod() {
+    var checked = orderEl.form.querySelector('input[name="orderMethod"]:checked');
+    return checked ? checked.value : 'delivery';
+  }
+
+  function syncOrderMethod() {
+    var delivery = orderMethod() === 'delivery';
+    orderEl.fieldAddress.hidden = !delivery;
+    orderEl.pickupNote.hidden = delivery;
+    orderEl.address.required = delivery;
+    orderEl.address.setAttribute('aria-required', String(delivery));
+    if (!delivery) clearOrderError(orderFields()[2]);
+  }
+
+  function resetOrderForm() {
+    orderDone = false;
+    orderEl.form.reset();
+    clearOrderErrors();
+    orderEl.successMeta.textContent = '';
+    orderEl.total.textContent = formatPrice(totals().sum);
+    orderEl.success.hidden = true;
+    orderEl.formView.hidden = false;
+    syncOrderMethod();
+  }
+
+  function orderFocusable() {
+    var nodes = orderEl.dialog.querySelectorAll('button:not([disabled]), input:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])');
+    return Array.prototype.filter.call(nodes, function (node) {
+      return !!(node.offsetWidth || node.offsetHeight || node.getClientRects().length);
+    });
+  }
+
+  function trapOrderFocus(e) {
+    var list = orderFocusable();
+    if (!list.length) { e.preventDefault(); return; }
+    var first = list[0], last = list[list.length - 1];
+    if (!orderEl.dialog.contains(document.activeElement)) {
+      e.preventDefault();
+      first.focus();
+    } else if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+
+  function openOrderModal() {
+    if (totals().count === 0) return;
+    if (orderDone) resetOrderForm();
+    clearOrderErrors();
+    syncOrderMethod();
+    orderEl.total.textContent = formatPrice(totals().sum);
+    orderEl.dialog.scrollTop = 0;
+    orderEl.formView.hidden = false;
+    orderEl.success.hidden = true;
+    orderEl.dialog.setAttribute('aria-labelledby', 'orderTitle');
+    orderEl.dialog.setAttribute('aria-describedby', 'orderLead');
+    orderEl.modal.classList.add('open');
+    orderEl.modal.setAttribute('aria-hidden', 'false');
+    setTimeout(function () {
+      if (orderEl.modal.classList.contains('open')) orderEl.name.focus();
+    }, 80);
+  }
+
+  function closeOrderModal() {
+    if (!orderEl.modal.classList.contains('open')) return;
+    orderEl.modal.classList.remove('open');
+    orderEl.modal.setAttribute('aria-hidden', 'true');
+    var afterSuccess = orderDone;
+    setTimeout(function () {
+      if (orderEl.modal.classList.contains('open')) return;
+      if (afterSuccess) resetOrderForm();
+      var target = afterSuccess ? document.getElementById('cartClose') : el.checkout;
+      if (target && !target.disabled) target.focus();
+    }, 280);
+  }
+
+  function submitOrder(e) {
+    if (e) e.preventDefault();
+    var t = totals();
+    if (t.count === 0) {
+      closeOrderModal();
+      return;
+    }
+
+    var delivery = orderMethod() === 'delivery';
+    var fields = orderFields();
+    var values = [orderEl.name.value.trim(), orderEl.phone.value.trim(), orderEl.address.value.trim()];
+    var firstInvalid = null;
+
+    fields.forEach(function (item, i) {
+      var valid = (i === 2 && !delivery) || values[i] !== '';
+      setOrderError(item.field, item.input, item.error, valid ? '' : item.message);
+      if (!valid && !firstInvalid) firstInvalid = item;
+    });
+
+    if (firstInvalid) {
+      firstInvalid.input.focus();
+      return;
+    }
+
+    var number = Math.floor(1000 + Math.random() * 9000);
+    var method = delivery ? 'Доставка' : 'Самовывоз';
+    var destination = delivery ? values[2] : 'ул. Итальянская, 12';
+    orderEl.successMeta.textContent = 'Заказ №' + number + ' · ' + method + ' · ' + destination + ' · ' + formatPrice(t.sum);
+
+    /* Только имитация отправки: данные никуда не уходят. */
+    orderDone = true;
+    cart.clear();
+    save();
+    renderAll(false);
+
+    orderEl.dialog.scrollTop = 0;
+    orderEl.formView.hidden = true;
+    orderEl.success.hidden = false;
+    orderEl.dialog.setAttribute('aria-labelledby', 'orderSuccessTitle');
+    orderEl.dialog.setAttribute('aria-describedby', 'orderSuccessText');
+    orderEl.successClose.focus();
+  }
+
+  /* ---------- Панель корзины ---------- */
+  function openCart() {
+    /* уведомление о добавлении не должно перекрывать кнопку оформления в корзине */
+    clearTimeout(toastTimer);
+    el.toast.classList.remove('show');
+    el.drawer.classList.add('open');
+    el.overlay.classList.add('open');
+    el.drawer.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('no-scroll');
+  }
+
+  function closeCart() {
+    el.drawer.classList.remove('open');
+    el.overlay.classList.remove('open');
+    el.drawer.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('no-scroll');
+  }
+
+  /* ---------- Уведомление ---------- */
+  var toastTimer;
+  function toast(msg) {
+    el.toast.textContent = msg;
+    el.toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.toast.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------- События ---------- */
+  document.addEventListener('click', function (e) {
+    var target = e.target;
+    if (!(target instanceof Element)) return;
+
+    var addBtn = target.closest('[data-add]');
+    if (addBtn) {
+      flyToCart(addBtn);
+      addToCart(addBtn.dataset.add);
+      if (!addBtn.classList.contains('added')) {
+        addBtn.classList.add('added');
+        addBtn.textContent = 'Добавлено ✓';
+        setTimeout(function () {
+          addBtn.classList.remove('added');
+          addBtn.textContent = 'Добавить в корзину';
+        }, 1200);
+      }
+      return;
+    }
+
+    var inc = target.closest('[data-inc]');
+    if (inc) { changeQty(inc.dataset.inc, 1); return; }
+
+    var dec = target.closest('[data-dec]');
+    if (dec) { changeQty(dec.dataset.dec, -1); return; }
+
+    var rem = target.closest('[data-remove]');
+    if (rem) { removeItem(rem.dataset.remove); return; }
+  });
+
+  document.getElementById('cartOpen').addEventListener('click', openCart);
+  document.getElementById('cartClose').addEventListener('click', closeCart);
+  el.overlay.addEventListener('click', closeCart);
+  el.checkout.addEventListener('click', openOrderModal);
+
+  orderEl.form.addEventListener('submit', submitOrder);
+  orderEl.form.addEventListener('change', function (e) {
+    if (e.target && e.target.name === 'orderMethod') syncOrderMethod();
+  });
+  [
+    [orderEl.name, orderEl.fieldName, orderEl.nameError],
+    [orderEl.phone, orderEl.fieldPhone, orderEl.phoneError],
+    [orderEl.address, orderEl.fieldAddress, orderEl.addressError]
+  ].forEach(function (row) {
+    row[0].addEventListener('input', function () {
+      if (row[1].classList.contains('invalid') && row[0].value.trim() !== '') {
+        setOrderError(row[1], row[0], row[2], '');
+      }
+    });
+  });
+  orderEl.modal.addEventListener('click', function (e) {
+    var target = e.target;
+    if (target instanceof Element && target.closest('[data-order-close]')) closeOrderModal();
+  });
+
+  el.burger.addEventListener('click', function () {
+    var open = el.nav.classList.toggle('open');
+    el.burger.setAttribute('aria-expanded', String(open));
+  });
+
+  el.nav.addEventListener('click', function (e) {
+    if (e.target instanceof Element && e.target.closest('a')) {
+      el.nav.classList.remove('open');
+      el.burger.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 860 && el.nav.classList.contains('open')) {
+      el.nav.classList.remove('open');
+      el.burger.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (orderEl.modal.classList.contains('open')) {
+      if (e.key === 'Escape') { e.preventDefault(); closeOrderModal(); }
+      else if (e.key === 'Tab') trapOrderFocus(e);
+      return;
+    }
+    if (e.key !== 'Escape') return;
+    if (el.drawer.classList.contains('open')) closeCart();
+    if (el.nav.classList.contains('open')) {
+      el.nav.classList.remove('open');
+      el.burger.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  /* ---------- Появление блоков при прокрутке ---------- */
+  function initReveal() {
+    var root = document.documentElement;
+    if (!('IntersectionObserver' in window)) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    var groups = [
+      ['.menu .section-head', 0],
+      ['.menu-grid .pizza-card', function (i) { return (i % 3) * 90; }],
+      ['.about-art', 0],
+      ['.about-copy', 120],
+      ['.reviews .section-head', 0],
+      ['.reviews .rating-panel', 80],
+      ['.reviews-grid .review', function (i) { return i * 100; }],
+      ['.contacts .section-head', 0],
+      ['.contacts-grid .contact-card', function (i) { return i * 90; }],
+      ['.contacts-map', 90],
+      ['.contacts-cta', 140]
+    ];
+
+    var items = [];
+    groups.forEach(function (group) {
+      var nodes = document.querySelectorAll(group[0]);
+      for (var i = 0; i < nodes.length; i++) {
+        items.push({
+          el: nodes[i],
+          delay: typeof group[1] === 'function' ? group[1](i) : group[1]
+        });
+      }
+    });
+    if (!items.length) return;
+
+    function show(item) {
+      var node = item.el;
+      node.classList.add('in');
+      /* после анимации снимаем служебные классы, чтобы не мешать hover-эффектам карточек */
+      setTimeout(function () {
+        node.classList.remove('reveal', 'in');
+        node.style.removeProperty('--reveal-delay');
+        delete node.__revealItem;
+      }, item.delay + 950);
+    }
+
+    var io = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        var entry = entries[i];
+        if (!entry.isIntersecting) continue;
+        io.unobserve(entry.target);
+        var item = entry.target.__revealItem;
+        if (item) show(item);
+      }
+    }, { root: null, rootMargin: '0px', threshold: 0.08 });
+
+    items.forEach(function (item) {
+      item.el.__revealItem = item;
+      item.el.style.setProperty('--reveal-delay', item.delay + 'ms');
+      item.el.classList.add('reveal');
+    });
+    root.classList.add('reveal-ready');
+    items.forEach(function (item) { io.observe(item.el); });
+  }
+
+  /* ---------- Карта в контактах ---------- */
+  function initMap() {
+    var map = document.getElementById('contactsMap');
+    if (!map) return;
+    var frame = map.querySelector('iframe');
+    var note = map.querySelector('.map-fallback-note');
+    var src = frame ? frame.getAttribute('data-src') : '';
+    if (!frame || !src) {
+      if (note) note.textContent = 'Карта не загрузилась — приходите к нам по адресу: центр города, вход со стороны бульвара.';
+      return;
+    }
+
+    var settled = false;
+    var timer = setTimeout(fail, 9000);
+
+    function fail() {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      map.classList.add('map-failed');
+      if (note) note.textContent = 'Карта не загрузилась — приходите к нам по адресу: центр города, вход со стороны бульвара.';
+    }
+
+    /* без fetch (очень старые браузеры) просто пробуем загрузить карту */
+    if (!('fetch' in window)) {
+      settled = true;
+      clearTimeout(timer);
+      frame.src = src;
+      map.classList.add('map-ready');
+      return;
+    }
+
+    /* Сначала проверяем доступность OpenStreetMap по картинкам (тайл + favicon).
+       Так надёжнее, чем onload у iframe: он срабатывает даже на странице ошибки. */
+    var probes = 0;
+    var stamp = Date.now();
+    function ready() {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      frame.src = src;
+      map.classList.remove('map-failed');
+      map.classList.add('map-ready');
+    }
+    function probeOk() {
+      probes++;
+      if (probes >= 2) ready();
+    }
+    var tile = new Image();
+    tile.onload = probeOk;
+    tile.onerror = fail;
+    tile.src = 'https://tile.openstreetmap.org/0/0/0.png?probe=' + stamp;
+
+    var icon = new Image();
+    icon.onload = probeOk;
+    icon.onerror = fail;
+    icon.src = 'https://www.openstreetmap.org/favicon.ico?probe=' + stamp;
+  }
+
+  /* ---------- Старт ---------- */
+  renderAll(false);
+  initReveal();
+  initMap();
+})();
+</script>
+</body>
+</html>
